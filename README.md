@@ -1,40 +1,62 @@
 # OrangeHRM Automation Testing — Playwright Framework
 
-Khóa luận tốt nghiệp: Nguyễn Thị Ngọc Nhi  
-Framework: Playwright + TypeScript, Mô hình: Page Object Model, Test Data: Data-Driven (CSV)
-
-## Tổng quan hệ thống
-
-Project này xây dựng bộ automation test cho 4 chức năng trong module PIM (Personnel Information Management của hệ thống OrangeHRM
-|
-Các kỹ thuật kiểm thử được áp dụng
-
-- **Equivalence Partitioning** — phân vùng tương đương cho các trường nhập liệu
-- **Boundary Value Analysis** — kiểm tra biên kích thước file upload (500KB / 1MB / >1MB)
-- **Negative Testing** — nhập sai định dạng, sai thông tin xác thực
-- **State Transition Testing** — toggle Enabled/Disabled, toggle Contract Details
-- **Decision Table Testing** — kết hợp nhiều tiêu chí tìm kiếm
-- **End-to-End Testing** — tạo nhân viên → đăng nhập → xác nhận trạng thái
+Khóa luận tốt nghiệp: Nguyễn Thị Ngọc Nhi
+Framework: Playwright + TypeScript | Mô hình: Page Object Model | Test Data: Data-Driven (CSV) | CI/CD: GitHub Actions
 
 ---
 
-## Yêu cầu cài đặt
+## Mục lục
 
-| Công cụ   | Phiên bản tối thiểu | Ghi chú                                |
-| --------- | ------------------- | -------------------------------------- |
-| Node.js   | 18.x trở lên        | [nodejs.org](https://nodejs.org)       |
-| npm       | 9.x trở lên         | Đi kèm với Node.js                     |
-| Java JDK  | 8 trở lên           | Bắt buộc nếu dùng Allure CLI           |
-| Git       | Bất kỳ              | Để clone project                       |
-| OrangeHRM | 5.x                 | Chạy local tại `http://localhost:8080` |
+1. [Tổng quan dự án](#1-tổng-quan-dự-án)
+2. [Yêu cầu cài đặt](#2-yêu-cầu-cài-đặt)
+3. [Cài đặt môi trường local](#3-cài-đặt-môi-trường-local)
+4. [Chạy OrangeHRM bằng Docker](#4-chạy-orangehrm-bằng-docker)
+5. [Chạy test trên local](#5-chạy-test-trên-local)
+6. [Xem báo cáo test](#6-xem-báo-cáo-test)
+7. [Thiết lập CI/CD với GitHub Actions](#7-thiết-lập-cicd-với-github-actions-làm-1-lần)
+8. [Xem kết quả CI/CD trên GitHub](#8-xem-kết-quả-cicd-trên-github)
+9. [Thêm test mới và đẩy lên GitHub](#9-thêm-test-mới-và-đẩy-lên-github)
+10. [Cấu trúc thư mục](#10-cấu-trúc-thư-mục)
+11. [Danh sách Test Cases](#11-danh-sách-test-cases)
 
-## Cài đặt & Cấu hình
+---
+
+## 1. Tổng quan dự án
+
+Project xây dựng bộ automation test cho 4 chức năng trong module **PIM (Personnel Information Management)** của hệ thống OrangeHRM.
+
+**Kỹ thuật kiểm thử được áp dụng:**
+
+| Kỹ thuật | Mô tả |
+|---|---|
+| Equivalence Partitioning | Phân vùng tương đương cho các trường nhập liệu |
+| Boundary Value Analysis | Kiểm tra biên kích thước file upload (500KB / 1MB / >1MB) |
+| Negative Testing | Nhập sai định dạng, sai thông tin xác thực |
+| State Transition Testing | Toggle Enabled/Disabled, toggle Contract Details |
+| Decision Table Testing | Kết hợp nhiều tiêu chí tìm kiếm |
+| End-to-End Testing | Tạo nhân viên → đăng nhập → xác nhận trạng thái |
+
+---
+
+## 2. Yêu cầu cài đặt
+
+| Công cụ | Phiên bản | Ghi chú |
+|---|---|---|
+| Node.js | 18.x trở lên | [nodejs.org](https://nodejs.org) |
+| npm | 9.x trở lên | Đi kèm với Node.js |
+| Docker Desktop | Bất kỳ | Để chạy OrangeHRM |
+| Git | Bất kỳ | Để clone và push code |
+| Java JDK | 8 trở lên | Bắt buộc nếu dùng Allure CLI |
+
+---
+
+## 3. Cài đặt môi trường local
 
 ### Bước 1 — Clone project
 
 ```bash
-git clone https://github.com/<your-username>/04_Playwright_Automation.git
-cd 04_Playwright_Automation
+git clone https://github.com/ngocnhinguyen10082004/orangehrm-playwright-automation.git
+cd orangehrm-playwright-automation
 ```
 
 ### Bước 2 — Cài Node dependencies
@@ -46,24 +68,12 @@ npm install
 ### Bước 3 — Cài Playwright browsers
 
 ```bash
-npx playwright install
+npx playwright install chromium
 ```
 
-### Bước 4 — Cài Allure CLI
+### Bước 4 — Tạo file `.env`
 
-````bash
-scoop install allure
-
-Kiểm tra cài đặt:
-
-```bash
-allure --version
-# Kết quả mong đợi: 2.x.x
-````
-
-### Bước 5 — Cấu hình biến môi trường
-
-Tạo file `.env` tại thư mục gốc (hoặc chỉnh sửa file `.env` sẵn có):
+Tạo file `.env` tại thư mục gốc:
 
 ```env
 BASE_URL=http://localhost:8080
@@ -73,190 +83,76 @@ TEST_USER=nhinhi
 TEST_PASSWORD=Nhi12345678900@
 ```
 
-## Cấu trúc thư mục
+> File `.env` đã được thêm vào `.gitignore` — sẽ không bị commit lên GitHub.
 
-04_Playwright_Automation/
-│
-├── .github/
-│ └── workflows/
-│ └── playwright.yml # GitHub Actions CI/CD pipeline
-│
-├── src/ # Source code của framework
-│ ├── config/
-│ │ └── env.config.ts # Đọc và validate biến môi trường từ .env
-│ │
-│ ├── fixtures/
-│ │ ├── auth.fixture.ts # Fixture đã đăng nhập Admin sẵn (authenticatedPage)
-│ │ └── base.fixture.ts # Fixture chưa đăng nhập (raw page)
-│ │
-│ ├── helpers/
-│ │ ├── csv.helper.ts # Đọc file CSV thành mảng 2 chiều
-│ │ └── wait.helper.ts # Các hàm chờ: spinner, toast, autocomplete
-│ │
-│ └── pages/ # Page Object Models
-│ ├── LoginPage.ts # Trang đăng nhập (54 dòng, 7 methods)
-│ ├── DashboardPage.ts # Dashboard sau đăng nhập (22 dòng, 2 methods)
-│ ├── AddEmployeePage.ts # Form thêm nhân viên (210 dòng, 23 methods)
-│ ├── EmployeeListPage.ts # Danh sách nhân viên (416 dòng, 31 methods)
-│ └── JobDetailsPage.ts # Tab Job Details của nhân viên (228 dòng, 21 methods)
-│
-├── tests/ # Test specs
-│ ├── auth/
-│ │ └── system-authentication.spec.ts # LG001–LG009, SA005 (8 TCs)
-│ └── employee/
-│ ├── add-employee.spec.ts # AE001–AE037 (37 TCs)
-│ ├── update-employee.spec.ts # EE001–EE017 (17 TCs)
-│ └── search-sort-delete.spec.ts # EL001–EL036 (36 TCs)
-│
-├── test-data/
-│ ├── csv/ # Dữ liệu test theo từng spec
-│ │ ├── System_Authentication.csv
-│ │ ├── Add_Employee.csv
-│ │ ├── Update_Employee_Details.csv
-│ │ └── Search_Sort_and_Delete_Employee.csv
-│ │
-│ └── upload-files/ # File dùng trong test upload
-│ ├── valid_avatar.png # Ảnh hợp lệ (454KB — trong giới hạn)
-│ ├── boundary_avatar.jpg # Ảnh đúng biên 1MB (BVA)
-│ ├── large_picture.jpg # Ảnh vượt giới hạn 1MB (BVA)
-│ ├── internship_contract.pdf # File hợp lệ cho contract upload
-│ ├── internship_contract.doc # File .doc để test format thay thế
-│ └── diffencefile.cpp # File sai định dạng (negative test)
-│
-├── allure-results/ # Tự tạo sau khi chạy test (không commit)
-├── allure-report/ # Tự tạo sau allure:generate (không commit)
-├── playwright-report/ # Tự tạo sau khi chạy test (không commit)
-│
-├── .env # Biến môi trường (không commit)
-├── .gitignore
-├── playwright.config.ts # Cấu hình Playwright + reporters
-├── tsconfig.json # Cấu hình TypeScript + path aliases
-├── package.json # Dependencies và npm scripts
-└── README.md # File này
+### Bước 5 — Cài Allure CLI (nếu muốn xem Allure Report)
+
+```bash
+# Dùng Scoop (Windows)
+scoop install allure
+
+# Kiểm tra
+allure --version
+```
 
 ---
 
-## Kiến trúc Framework
+## 4. Chạy OrangeHRM bằng Docker
 
-## Cơ chế Data-Driven Testing
+### Khởi động
 
-Mỗi file CSV tương ứng với một spec file. Mỗi dòng CSV là một test case:
+```bash
+docker compose up -d
+```
 
-CSV row ──► for (const [...] of readCSV(CSV_PATH))
-└──► test(`${tcId}: ...`, async () => { ... })
+Lần đầu chạy sẽ tải image về (~5-10 phút). Các lần sau nhanh hơn.
 
-Cột `ExpectedResult` trong CSV đóng vai trò **switch key** điều hướng logic assertion:
+### Kiểm tra trạng thái
 
-ExpectedResult = "Success" → kiểm tra navigate tới viewPersonalDetails
-ExpectedResult = "Error_FirstName" → kiểm tra thông báo lỗi của field FirstName
-ExpectedResult = "Avatar_Error" → kiểm tra lỗi upload file
-ExpectedResult = "Password_Strength" → kiểm tra chip hiển thị độ mạnh password
-ExpectedResult = "E2E_LoginSuccess" → tạo nhân viên → logout → đăng nhập lại
+```bash
+docker compose ps
+```
 
-## Test Cases
+Mở trình duyệt vào `http://localhost:8080` — đăng nhập với `orange` / `Nhi12345678900@`.
 
-### System Authentication — `LG001–LG009, SA005`
+### Tắt containers
 
-| TC ID | Mô tả                                   | Kỹ thuật         |
-| ----- | --------------------------------------- | ---------------- |
-| LG001 | Để trống Username, click Login          | EP / Negative    |
-| LG002 | Nhập Username sai, click Login          | Negative         |
-| LG003 | Để trống Password, click Login          | EP / Negative    |
-| LG004 | Nhập Password sai, click Login          | Negative         |
-| LG006 | Để trống cả Username lẫn Password       | EP / Negative    |
-| LG007 | Password đúng nhưng sai chữ hoa/thường  | Negative         |
-| LG008 | Đăng nhập sai 5 lần liên tiếp (lockout) | Error Guessing   |
-| LG009 | Nhấn Back sau khi Logout                | State Transition |
-| SA005 | Đăng nhập thành công → Đăng xuất        | Positive / E2E   |
+```bash
+docker compose down
+```
 
-### Add Employee — `AE001–AE037`
+### Tắt và xóa toàn bộ data (reset về trạng thái ban đầu)
 
-| Nhóm                       | TC IDs      | Kỹ thuật               |
-| -------------------------- | ----------- | ---------------------- |
-| First Name validation      | AE002–AE004 | EP                     |
-| Middle Name validation     | AE006–AE007 | EP                     |
-| Last Name validation       | AE008–AE010 | EP                     |
-| Employee ID validation     | AE011–AE014 | EP + Error Guessing    |
-| Avatar upload              | AE015–AE018 | BVA + Negative         |
-| Login Details              | AE019–AE022 | EP + Error Guessing    |
-| Password strength          | AE023–AE027 | State Transition       |
-| Confirm Password           | AE028–AE029 | Negative               |
-| UI flow                    | AE030       | UI (Cancel reset form) |
-| E2E flow                   | AE031–AE032 | E2E                    |
-| Max-length First Name      | AE033       | BVA (51 chars)         |
-| Min-length password        | AE034       | BVA (<8 chars)         |
-| Add không tạo login        | AE035       | Positive               |
-| Remove avatar              | AE036       | UI                     |
-| Tên có ký tự hợp lệ (-, ') | AE037       | EP                     |
-
-### Update Employee — `EE001–EE017`
-
-| Nhóm                        | TC IDs             | Kỹ thuật         |
-| --------------------------- | ------------------ | ---------------- |
-| Cập nhật thành công         | EE001              | Positive         |
-| Joined Date sai format      | EE002              | Negative         |
-| Toggle Contract hiện fields | EE003              | State Transition |
-| Save Contract với file      | EE004              | Positive         |
-| Contract Start Date lỗi     | EE005, EE007       | Negative         |
-| Contract End Date lỗi       | EE006, EE008–EE009 | Negative + BVA   |
-| Contract File lỗi           | EE010–EE011        | BVA + Negative   |
-| Save khi dropdown trống     | EE012              | EP               |
-| Joined Date tương lai       | EE013              | Error Guessing   |
-| Toggle OFF xóa data         | EE014              | State Transition |
-| Chỉ Start Date              | EE015              | EP               |
-| Cancel không lưu            | EE016              | UI               |
-| File .doc hợp lệ            | EE017              | EP               |
-
-### Search, Sort & Delete — `EL001–EL036`
-
-| Nhóm                             | TC IDs      | Kỹ thuật         |
-| -------------------------------- | ----------- | ---------------- |
-| Search theo tên                  | EL001–EL003 | EP               |
-| Search theo Status               | EL004–EL005 | Decision Table   |
-| Search theo Job Title            | EL006–EL007 | Decision Table   |
-| Search theo Sub Unit             | EL008–EL009 | Decision Table   |
-| Combined search (4 tiêu chí)     | EL010–EL011 | Decision Table   |
-| Reset search                     | EL012       | UI               |
-| Sort 6 cột × 2 chiều (ASC/DESC)  | EL013–EL024 | Positive         |
-| Edit icon navigate               | EL025       | UI               |
-| Delete popup                     | EL026       | UI               |
-| Delete Cancel                    | EL027       | State Transition |
-| Search theo Employee ID          | EL028       | EP               |
-| Search case-insensitive          | EL029       | Error Guessing   |
-| Search kết hợp Sort              | EL030       | Combined         |
-| Delete Selected ẩn khi chưa chọn | EL031       | UI               |
-| Select All checkbox              | EL032       | UI               |
-| Pagination                       | EL033       | UI               |
-| Delete Confirm                   | EL034       | Positive         |
+```bash
+docker compose down -v
+```
 
 ---
 
-## Chạy Test
+## 5. Chạy test trên local
 
-### Chạy toàn bộ
+> OrangeHRM phải đang chạy (`docker compose up -d`) trước khi chạy test.
+
+### Chạy tất cả test
 
 ```bash
 npm test
 ```
 
-### Chạy theo browser
-
-```bash
-npm run test:chrome     # Chỉ Chromium
-npm run test:firefox    # Chỉ Firefox
-```
-
 ### Chạy theo module
 
 ```bash
-npm run test:auth
-npm run test:employee
+npm run test:auth        # Chỉ test đăng nhập/đăng xuất
+npm run test:employee    # Chỉ test quản lý nhân viên
 ```
 
-### Chạy một spec cụ thể
+### Chạy một file test cụ thể
 
 ```bash
 npx playwright test tests/employee/add-employee.spec.ts
+npx playwright test tests/employee/update-employee.spec.ts
+npx playwright test tests/employee/search-sort-delete.spec.ts
+npx playwright test tests/auth/system-authentication.spec.ts
 ```
 
 ### Chạy một test case theo TC ID
@@ -264,68 +160,373 @@ npx playwright test tests/employee/add-employee.spec.ts
 ```bash
 npx playwright test --grep "AE031"
 npx playwright test --grep "EL013"
+npx playwright test --grep "LG008"
 ```
 
 ### Chạy với giao diện trực quan
 
 ```bash
-npm run test:ui
-npm run test:headed
-npm run test:debug
+npm run test:ui        # Mở Playwright UI Mode
+npm run test:headed    # Hiện trình duyệt khi chạy
+npm run test:debug     # Chạy từng bước để debug
 ```
 
 ---
 
-## Xem Report
+## 6. Xem báo cáo test
 
 ### Playwright HTML Report
 
 ```bash
-npm test
-npm run report
+npm test                # Chạy test trước
+npm run report          # Mở report
 ```
 
 ### Allure Report
 
 ```bash
-npm test
-npm run allure:serve
+npm test                    # Chạy test trước
+npm run allure:serve        # Xem trực tiếp (không cần tạo trước)
 
+# Hoặc tạo rồi mở
 npm run allure:generate
 npm run allure:open
 ```
 
-## Test Data
+---
 
-### Thêm test case mới
+## 7. Thiết lập CI/CD với GitHub Actions (làm 1 lần)
 
-Chỉ cần thêm một dòng vào file CSV — **không cần chỉnh code**:
+Phần này chỉ cần thực hiện **một lần duy nhất** khi setup lần đầu.
 
-```csv
-# Thêm vào Add_Employee.csv
-AE038,Nhi,Ngoc,Nguyen,99938,,nhinhi_ae038,Nhi12345678900@,Nhi12345678900@,Enabled,Success,Successfully Saved
+### Bước 1 — Export database và config từ local
+
+OrangeHRM phải đang chạy. Chạy 2 lệnh sau:
+
+```bash
+# Export database (dump bên trong container để tránh lỗi encoding)
+docker exec orangehrm_db bash -c "mysqldump -uroot -proot123 --single-transaction orangehrm > /tmp/seed.sql"
+docker cp orangehrm_db:/tmp/seed.sql setup/orangehrm_seed.sql
+
+# Export config file của OrangeHRM (để CI/CD bypass Installation Wizard)
+docker cp orangehrm:/var/www/html/lib/confs/Conf.php setup/Conf.php
 ```
 
-### Upload Files
+Kiểm tra kết quả — thư mục `setup/` phải có đủ 2 file:
 
-| File                      | Kích thước | Dùng cho                     |
-| ------------------------- | ---------- | ---------------------------- |
-| `valid_avatar.png`        | 454 KB     | Avatar hợp lệ                |
-| `boundary_avatar.jpg`     | ~1 MB      | BVA — đúng biên trên 1MB     |
-| `large_picture.jpg`       | 1.3 MB     | BVA — vượt giới hạn 1MB      |
-| `internship_contract.pdf` | 60 KB      | Contract file hợp lệ         |
-| `internship_contract.doc` | 60 KB      | Contract file định dạng .doc |
-| `diffencefile.cpp`        | 1.6 KB     | File sai định dạng           |
+```
+setup/
+  ├── Conf.php              ← có chưa?
+  ├── orangehrm_seed.sql    ← có chưa?
+  └── README.md
+```
+
+### Bước 2 — Push code lên GitHub
+
+```bash
+git add .
+git commit -m "init: OrangeHRM Playwright automation with CI/CD"
+git push -u origin main
+```
+
+### Bước 3 — CI/CD tự động chạy
+
+Ngay sau khi push, GitHub Actions tự kích hoạt. Xem tại tab **Actions** trên GitHub.
+
+### Cách CI/CD hoạt động
+
+```
+Push code lên main
+        │
+        ▼
+GitHub Actions tạo Ubuntu VM mới
+        │
+        ├── Checkout code
+        ├── Cài Node.js + npm ci            (cache node_modules)
+        ├── Cài Playwright chromium          (cache browsers)
+        ├── Start MySQL container
+        ├── Đợi MySQL sẵn sàng
+        ├── Import orangehrm_seed.sql        (bypass Installation Wizard)
+        ├── Start OrangeHRM container
+        ├── Đợi http://localhost:8080 phản hồi
+        ├── Chạy toàn bộ Playwright tests
+        └── Upload artifacts: playwright-report + allure-results
+```
+
+### Khi nào cần export lại database?
+
+| Tình huống | Cần export lại? |
+|---|---|
+| Thêm / sửa test case | Không |
+| Thêm file CSV test data | Không |
+| Đổi password admin OrangeHRM | Có |
+| Cài thêm module/plugin OrangeHRM | Có |
+| Thay đổi cấu hình hệ thống OrangeHRM | Có |
+
+Nếu cần export lại:
+
+```bash
+docker exec orangehrm_db bash -c "mysqldump -uroot -proot123 --single-transaction orangehrm > /tmp/seed.sql"
+docker cp orangehrm_db:/tmp/seed.sql setup/orangehrm_seed.sql
+
+git add setup/orangehrm_seed.sql
+git commit -m "chore: update OrangeHRM seed data"
+git push
+```
 
 ---
 
-## CI/CD — GitHub Actions
+## 8. Xem kết quả CI/CD trên GitHub
 
-Pipeline tự động chạy khi push lên `main`/`master` hoặc tạo Pull Request.
+### Xem trạng thái pipeline
 
-Sau khi chạy xong, HTML report được upload lên **GitHub Actions Artifacts** và lưu 30 ngày.
+Vào repo GitHub → tab **Actions**
 
-**Xem report từ GitHub:**
+| Biểu tượng | Ý nghĩa |
+|---|---|
+| Vòng tròn vàng | Đang chạy |
+| Dấu tích xanh ✓ | Tất cả tests pass |
+| Dấu X đỏ ✗ | Có test fail hoặc lỗi pipeline |
 
-1. Vào tab **Actions** → chọn workflow run → kéo xuống **Artifacts**
-2. Download `playwright-report` → giải nén → mở `index.html`
+### Xem log chi tiết từng step
+
+Click vào lần chạy → Click vào job **test** → Click từng step để xem log.
+
+### Tải báo cáo test
+
+Sau khi pipeline chạy xong → cuộn xuống cuối trang → phần **Artifacts**:
+
+| Artifact | Cách xem |
+|---|---|
+| `playwright-report` | Tải về → giải nén → mở `index.html` |
+| `allure-results` | Tải về → giải nén → chạy `allure serve .` trong thư mục đó |
+
+> Artifacts được lưu **30 ngày** (playwright-report) và **7 ngày** (allure-results).
+
+---
+
+## 9. Thêm test mới và đẩy lên GitHub
+
+### Quy trình chuẩn khi thêm chức năng mới
+
+#### Bước 1 — Tạo file test mới
+
+```bash
+# Ví dụ thêm test cho chức năng Leave Management
+tests/leave/add-leave.spec.ts
+tests/leave/approve-leave.spec.ts
+```
+
+Đặt tên theo quy tắc: `tests/<module>/<ten-chuc-nang>.spec.ts`
+
+#### Bước 2 — Thêm test data vào CSV (nếu dùng Data-Driven)
+
+```bash
+test-data/csv/Add_Leave.csv
+```
+
+Chỉ cần thêm dòng vào CSV — không cần sửa code:
+
+```csv
+AL001,Nhi Nguyen,2026-05-01,2026-05-03,Annual,Full Day,Success
+AL002,Nhi Nguyen,2026-05-01,,Annual,Full Day,Error_EndDate
+```
+
+#### Bước 3 — Chạy thử trên local trước khi push
+
+```bash
+# Đảm bảo OrangeHRM đang chạy
+docker compose up -d
+
+# Chạy file test mới
+npx playwright test tests/leave/add-leave.spec.ts
+
+# Xem kết quả
+npm run report
+```
+
+Chỉ push lên GitHub khi test đã **pass trên local**.
+
+#### Bước 4 — Commit và push lên GitHub
+
+```bash
+# Xem thay đổi
+git status
+
+# Thêm các file mới/đã sửa
+git add tests/leave/add-leave.spec.ts
+git add test-data/csv/Add_Leave.csv
+
+# Commit với message theo format chuẩn
+git commit -m "feat: add leave management test cases"
+
+# Push → CI/CD tự động chạy trên GitHub
+git push
+```
+
+#### Bước 5 — Theo dõi CI/CD
+
+Vào tab **Actions** trên GitHub để xem pipeline chạy với test mới.
+
+---
+
+### Format commit message chuẩn
+
+```
+feat: thêm chức năng mới
+fix: sửa lỗi test
+chore: cập nhật config / dependencies
+test: thêm / sửa test case
+refactor: cải thiện code không thay đổi logic
+```
+
+---
+
+## 10. Cấu trúc thư mục
+
+```
+04_Playwright_Automation/
+│
+├── .github/
+│   └── workflows/
+│       └── playwright.yml          # GitHub Actions CI/CD pipeline
+│
+├── src/
+│   ├── config/
+│   │   └── env.config.ts           # Đọc biến môi trường từ .env
+│   ├── fixtures/
+│   │   ├── auth.fixture.ts         # Fixture đã đăng nhập sẵn
+│   │   └── base.fixture.ts         # Fixture chưa đăng nhập
+│   ├── helpers/
+│   │   ├── csv.helper.ts           # Đọc file CSV thành mảng
+│   │   └── wait.helper.ts          # Hàm chờ spinner, toast, autocomplete
+│   └── pages/                      # Page Object Models
+│       ├── LoginPage.ts
+│       ├── DashboardPage.ts
+│       ├── AddEmployeePage.ts
+│       ├── EmployeeListPage.ts
+│       └── JobDetailsPage.ts
+│
+├── tests/
+│   ├── auth/
+│   │   └── system-authentication.spec.ts   # LG001–LG009, SA005
+│   └── employee/
+│       ├── add-employee.spec.ts            # AE001–AE037
+│       ├── update-employee.spec.ts         # EE001–EE017
+│       └── search-sort-delete.spec.ts      # EL001–EL036
+│
+├── test-data/
+│   ├── csv/
+│   │   ├── System_Authentication.csv
+│   │   ├── Add_Employee.csv
+│   │   ├── Update_Employee_Details.csv
+│   │   └── Search_Sort_and_Delete_Employee.csv
+│   └── upload-files/
+│       ├── valid_avatar.png                # 454KB — hợp lệ
+│       ├── boundary_avatar.jpg             # ~1MB — đúng biên BVA
+│       ├── large_picture.jpg               # 1.3MB — vượt giới hạn BVA
+│       ├── internship_contract.pdf         # Contract hợp lệ
+│       └── diffencefile.cpp                # File sai định dạng
+│
+├── setup/
+│   ├── orangehrm_seed.sql          # Database dump dùng cho CI/CD
+│   ├── Conf.php                    # OrangeHRM config dùng cho CI/CD
+│   └── README.md                   # Hướng dẫn export
+│
+├── docker-compose.yml              # Dùng khi chạy local
+├── docker-compose.ci.yml           # Dùng khi CI/CD chạy trên GitHub
+├── playwright.config.ts
+├── tsconfig.json
+├── package.json
+├── .env                            # Biến môi trường (không commit)
+├── .gitignore
+└── README.md
+```
+
+---
+
+## 11. Danh sách Test Cases
+
+### System Authentication — `LG001–LG009, SA005` (9 TCs)
+
+| TC ID | Mô tả | Kỹ thuật |
+|---|---|---|
+| LG001 | Để trống Username, click Login | EP / Negative |
+| LG002 | Nhập Username sai, click Login | Negative |
+| LG003 | Để trống Password, click Login | EP / Negative |
+| LG004 | Nhập Password sai, click Login | Negative |
+| LG006 | Để trống cả Username lẫn Password | EP / Negative |
+| LG007 | Password đúng nhưng sai chữ hoa/thường | Negative |
+| LG008 | Đăng nhập sai 5 lần liên tiếp (lockout) | Error Guessing |
+| LG009 | Nhấn Back sau khi Logout | State Transition |
+| SA005 | Đăng nhập thành công → Đăng xuất | Positive / E2E |
+
+### Add Employee — `AE001–AE037` (37 TCs)
+
+| Nhóm | TC IDs | Kỹ thuật |
+|---|---|---|
+| First Name validation | AE002–AE004 | EP |
+| Middle Name validation | AE006–AE007 | EP |
+| Last Name validation | AE008–AE010 | EP |
+| Employee ID validation | AE011–AE014 | EP + Error Guessing |
+| Avatar upload | AE015–AE018 | BVA + Negative |
+| Login Details | AE019–AE022 | EP + Error Guessing |
+| Password strength | AE023–AE027 | State Transition |
+| Confirm Password | AE028–AE029 | Negative |
+| E2E flow | AE031–AE032 | E2E |
+| Max-length First Name | AE033 | BVA (51 chars) |
+| Min-length password | AE034 | BVA (<8 chars) |
+
+### Update Employee — `EE001–EE017` (17 TCs)
+
+| Nhóm | TC IDs | Kỹ thuật |
+|---|---|---|
+| Cập nhật thành công | EE001 | Positive |
+| Joined Date sai format | EE002 | Negative |
+| Toggle Contract hiện fields | EE003 | State Transition |
+| Contract Date lỗi | EE005–EE009 | Negative + BVA |
+| Contract File lỗi | EE010–EE011 | BVA + Negative |
+| Cancel không lưu | EE016 | UI |
+
+### Search, Sort & Delete — `EL001–EL036` (36 TCs)
+
+| Nhóm | TC IDs | Kỹ thuật |
+|---|---|---|
+| Search theo tên | EL001–EL003 | EP |
+| Search theo Status / Job / Sub Unit | EL004–EL009 | Decision Table |
+| Combined search | EL010–EL011 | Decision Table |
+| Sort 6 cột × 2 chiều | EL013–EL024 | Positive |
+| Delete popup / Cancel / Confirm | EL026–EL027, EL034 | State Transition |
+| Select All + Pagination | EL032–EL033 | UI |
+
+---
+
+## Tóm tắt lệnh thường dùng
+
+```bash
+# Khởi động OrangeHRM
+docker compose up -d
+
+# Cài dependencies
+npm install
+
+# Chạy tất cả test
+npm test
+
+# Chạy test cụ thể
+npx playwright test tests/employee/add-employee.spec.ts
+
+# Chạy theo TC ID
+npx playwright test --grep "AE031"
+
+# Xem HTML report
+npm run report
+
+# Xem Allure report
+npm run allure:serve
+
+# Push code mới → CI/CD tự chạy
+git add .
+git commit -m "feat: mô tả thay đổi"
+git push
+```
