@@ -45,7 +45,8 @@ jobs:
       - name: Wait for MySQL and import seed data
         run: |
           echo "Waiting for MySQL..."
-          until docker exec orangehrm_db mysqladmin ping -uroot -proot123 --silent 2>/dev/null; do
+          until docker exec orangehrm_db mysql -uroot -proot123 -e "SELECT 1" > /dev/null 2>&1; do
+            echo "  still waiting..."
             sleep 3
           done
           echo "MySQL is ready! Importing seed data..."
