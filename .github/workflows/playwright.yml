@@ -50,7 +50,14 @@ jobs:
             sleep 3
           done
           echo "MySQL is ready! Importing seed data..."
-          tr -d '\000' < setup/orangehrm_seed.sql > /tmp/seed_clean.sql
+          echo "File encoding: $(file setup/orangehrm_seed.sql)"
+          if file setup/orangehrm_seed.sql | grep -qiE "UTF-16|BOM|Non-ISO"; then
+            echo "Converting UTF-16 to UTF-8..."
+            iconv -f UTF-16LE -t UTF-8 setup/orangehrm_seed.sql > /tmp/seed_clean.sql
+          else
+            cp setup/orangehrm_seed.sql /tmp/seed_clean.sql
+          fi
+          echo "First line: $(head -1 /tmp/seed_clean.sql)"
           docker exec -i orangehrm_db mysql -uroot -proot123 orangehrm < /tmp/seed_clean.sql
           echo "Seed data imported!"
 
