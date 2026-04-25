@@ -50,7 +50,8 @@ jobs:
             sleep 3
           done
           echo "MySQL is ready! Importing seed data..."
-          docker exec -i orangehrm_db mysql -uroot -proot123 orangehrm < setup/orangehrm_seed.sql
+          tr -d '\000' < setup/orangehrm_seed.sql > /tmp/seed_clean.sql
+          docker exec -i orangehrm_db mysql -uroot -proot123 orangehrm < /tmp/seed_clean.sql
           echo "Seed data imported!"
 
       - name: Start OrangeHRM
