@@ -25,8 +25,6 @@ services:
       MYSQL_USER: orange
       MYSQL_PASSWORD: orange123
       MYSQL_ROOT_PASSWORD: root123
-    volumes:
-      - ./setup/orangehrm_seed.sql:/docker-entrypoint-initdb.d/01_seed.sql:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot123"]
       interval: 10s
