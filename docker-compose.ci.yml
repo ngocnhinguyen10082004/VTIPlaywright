@@ -1,0 +1,34 @@
+version: '3.3'
+
+services:
+  orangehrm:
+    image: orangehrm/orangehrm:latest
+    container_name: orangehrm
+    ports:
+      - "8080:80"
+    environment:
+      - ORANGEHRM_DATABASE_HOST=db
+      - ORANGEHRM_DATABASE_NAME=orangehrm
+      - ORANGEHRM_DATABASE_USER=orange
+      - ORANGEHRM_DATABASE_PASSWORD=orange123
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./setup/Conf.php:/var/www/html/lib/confs/Conf.php:ro
+
+  db:
+    image: mysql:5.7
+    container_name: orangehrm_db
+    environment:
+      MYSQL_DATABASE: orangehrm
+      MYSQL_USER: orange
+      MYSQL_PASSWORD: orange123
+      MYSQL_ROOT_PASSWORD: root123
+    volumes:
+      - ./setup/orangehrm_seed.sql:/docker-entrypoint-initdb.d/01_seed.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot123"]
+      interval: 10s
+      timeout: 5s
+      retries: 12

@@ -1,0 +1,18 @@
+TC_ID,JoinedDate,JobTitle,JobCategory,SubUnit,Location,EmploymentStatus,ContractStartDate,ContractEndDate,ContractFile,ExpectedResult,ExpectedMessage
+EE001,2026-03-30,Automation Tester,Quality Assurance,Manual Testing Team,DataHouse Vietnam,Internship,,,, Success,Successfully Saved
+EE002_1,24-03-2026,,,,,,,,,Error_JoinedDate,Should be a valid date in yyyy-mm-dd format
+EE003,,,,,,,,,,Toggle_ON,Contract fields appear
+EE004,2026-03-30,,,,,,2026-03-30,2026-09-24,internship_contract.pdf,Success,Successfully Saved
+EE005,,,,,,,24-03-2026,,,Error_ContractStartDate,Should be a valid date in yyyy-mm-dd format
+EE006,,,,,,,2026-03-30,24-03-2026,,Error_ContractEndDate,Should be a valid date in yyyy-mm-dd format
+EE007,,,,,,,,2026-09-24,,Error_ContractStartDate,Required
+EE008,,,,,,,2026-03-30,2026-01-20,,Error_ContractEndDate,End date should be after Start date
+EE009,,,,,,,2026-03-30,2026-03-30,,Error_ContractEndDate,End date should be after Start date
+EE010,,,,,,,2026-03-30,2026-09-24,large_picture.jpg,Error_ContractFile,Attachment Size Exceeded
+EE011,,,,,,,2026-03-30,2026-09-24,diffencefile.cpp,Error_ContractFile,File type not allowed
+EE012,,,,,,,,,,,Success_Empty,Successfully Saved
+EE013,2030-01-01,,,,,,,,,,Success_FutureDate,Successfully Saved
+EE014,,,,,,,2026-09-24,2026-09-24,internship_contract.pdf,Toggle_OFF_Discard,Invalid parameter
+EE015,,,,,,,2026-03-30,,,Success_StartOnly,Successfully Saved
+EE016,,Automation Tester,,,,Internship,,,,Cancel_Discard,
+EE017,,,,,,,2026-03-30,2026-09-24,valid_doc_file.docx,Success_DocFile,Successfully Saved

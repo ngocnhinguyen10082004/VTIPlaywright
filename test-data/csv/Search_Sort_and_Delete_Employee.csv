@@ -1,0 +1,37 @@
+TC_ID,TestType,SearchName,EmploymentStatus,JobTitle,SubUnit,SortColumn,SortDirection,DeleteName,ExpectedResult,ExpectedMessage
+EL001,SEARCH_BY_NAME,N,,,,,,,PASS,Records with 'N' displayed
+EL002,SEARCH_BY_NAME,Nhi,,,,,,,PASS,Records with 'Nhi' displayed
+EL003,SEARCH_BY_NAME,Cute,,,,,,,NO_RECORD,No Records Found
+EL004,SEARCH_BY_STATUS,,Internship,,,,,,PASS,Records with Internship status displayed
+EL005,SEARCH_BY_STATUS,,Fresher,,,,,,NO_RECORD,No Records Found
+EL006,SEARCH_BY_JOB_TITLE,,,Scrum Master,,,,,PASS,Records with Scrum Master displayed
+EL007,SEARCH_BY_JOB_TITLE,,,Cloud Engineer / DevOps,,,,,NO_RECORD,No Records Found
+EL008,SEARCH_BY_SUB_UNIT,,,,Engineering Department,,,,PASS,Records with Engineering Department displayed
+EL009,SEARCH_BY_SUB_UNIT,,,,Backend Team,,,,NO_RECORD,No Records Found
+EL010,SEARCH_COMBINED,Nhi,Full-Time Permanent,Scrum Master,Engineering Department,,,,PASS,Combined search match
+EL011,SEARCH_COMBINED,Nhi,Full-Time Permanent,Backend Developer,Engineering Department,,,,NO_RECORD,No Records Found
+EL012,SEARCH_RESET,Nhi,Full-Time Permanent,Scrum Master,Engineering Department,,,,PASS,All records displayed after reset
+EL013,SORT,,,,,ID,ASC,,PASS,Sorted ascending by ID
+EL014,SORT,,,,,ID,DESC,,PASS,Sorted descending by ID
+EL015,SORT,,,,,FIRST_NAME,ASC,,PASS,Sorted ascending by First Name
+EL016,SORT,,,,,FIRST_NAME,DESC,,PASS,Sorted descending by First Name
+EL017,SORT,,,,,LAST_NAME,ASC,,PASS,Sorted ascending by Last Name
+EL018,SORT,,,,,LAST_NAME,DESC,,PASS,Sorted descending by Last Name
+EL019,SORT,,,,,JOB_TITLE,ASC,,PASS,Sorted ascending by Job Title
+EL020,SORT,,,,,JOB_TITLE,DESC,,PASS,Sorted descending by Job Title
+EL021,SORT,,,,,EMP_STATUS,ASC,,PASS,Sorted ascending by Employment Status
+EL022,SORT,,,,,EMP_STATUS,DESC,,PASS,Sorted descending by Employment Status
+EL023,SORT,,,,,SUB_UNIT,ASC,,PASS,Sorted ascending by Sub Unit
+EL024,SORT,,,,,SUB_UNIT,DESC,,PASS,Sorted descending by Sub Unit
+EL025,EDIT_ICON,Nhi,,,,,,,PASS,Navigates to Personal Details screen
+EL026,DELETE_POPUP,Nhi,,,,,,,PASS,Confirmation popup with Yes Delete and No Cancel displayed
+EL027,DELETE_CANCEL,Nhi,,,,,,,PASS,Record remains after cancel
+EL028,SEARCH_BY_ID,,,,,,,,,PASS,Verify user can search employee successfully by Employee Id
+EL029,SEARCH_CASE_SENSITIVE,nhi,,,,,,,PASS,Verify that search by Employee Name is case-insensitive
+EL030,SORT_FILTERED,,,,,,,FIRST_NAME,ASC,,PASS,Verify that sort functions correctly on filtered post-search results
+EL031,DELETE_UI_CHECK,,,,,,,,,PASS,Verify that the Delete Selected button is not displayed when no checkboxes are selected
+EL032,CHECKBOX_ALL,,,,,,,,,PASS,Verify that the Select All checkbox selects all employee records displayed on the current page
+EL033,PAGINATION,,,,,,,,,PASS,Verify that pagination works correctly when the Employee List has multiple pages of records
+EL034,DELETE_CONFIRM,Nhi,,,,,,,PASS,Verify that user can successfully delete a single employee record
+EL035,DELETE_BULK,,,,,,,Vien|Quang,PASS,Verify that user can successfully delete multiple employee records using the Delete Selected button
+EL036,DELETE_ADMIN_CHECK,,,,,,,,,PASS,Verify that the Delete icon is not displayed for the currently logged-in Admin user

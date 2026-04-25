@@ -1,0 +1,7 @@
+TC_ID,Username,Password,ExpectedMessage
+LG001,,Nhi12345678900@,Required
+LG002,wrong_user,Nhi12345678900@,Invalid credentials
+LG003,nhinhi,,Required
+LG004,nhinhi,wrong_password,Invalid credentials
+LG006,,,Required
+LG007,nhinhi,NHI12345678900@,Invalid credentials

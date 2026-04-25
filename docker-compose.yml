@@ -1,0 +1,33 @@
+version: '3.3'
+
+services:
+  orangehrm:
+    image: orangehrm/orangehrm:latest
+    container_name: orangehrm
+    ports:
+      - "8080:80"
+    environment:
+      - ORANGEHRM_DATABASE_HOST=db
+      - ORANGEHRM_DATABASE_NAME=orangehrm
+      - ORANGEHRM_DATABASE_USER=orange
+      - ORANGEHRM_DATABASE_PASSWORD=orange123
+    depends_on:
+      - db
+    volumes:
+      - orangehrm_data:/var/www/html
+
+  db:
+    image: mysql:5.7
+    container_name: orangehrm_db
+    restart: always
+    environment:
+      MYSQL_DATABASE: orangehrm
+      MYSQL_USER: orange
+      MYSQL_PASSWORD: orange123
+      MYSQL_ROOT_PASSWORD: root123
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  orangehrm_data:
+  mysql_data:

@@ -1,0 +1,17 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.tabSize": 2,
+  "playwright.reuseBrowser": false,
+  "playwright.showTrace": true,
+  "files.exclude": {
+    "node_modules": true,
+    "test-results": false,
+    "playwright-report": false
+  },
+  "search.exclude": {
+    "node_modules": true,
+    "playwright-report": true,
+    "test-results": true
+  }
+}

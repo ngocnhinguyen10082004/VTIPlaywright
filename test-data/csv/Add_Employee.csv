@@ -1,0 +1,38 @@
+TC_ID,FirstName,MiddleName,LastName,EmployeeId,FilePath,Username,Password,ConfirmPassword,Status,ExpectedResult,ExpectedMessage
+AE001,Nhi,Ngoc,Nguyen,99901,valid_avatar.png,nhinhi_ae001,Nhi12345678900@,Nhi12345678900@,Enabled,Success,Successfully Saved
+AE002,,Ngoc,Nguyen,99902,,nhinhi_ae002,Nhi12345678900@,Nhi12345678900@,Enabled,Error_FirstName,Required
+AE003,1234567890,Ngoc,Nguyen,99903,,,,,Enabled,Error_FirstName,Employee Full Name must contain only letters
+AE004,@#$%^&*(,Ngoc,Nguyen,99904,,,,,Enabled,Error_FirstName,Employee Full Name must contain only letters
+AE005,Nhi,,Nguyen,99905,,nhinhi_ae005,Nhi12345678900@,Nhi12345678900@,Enabled,Success,Successfully Saved
+AE006,Nhi,1234567890,Nguyen,99906,,,,,Enabled,Error_MiddleName,Employee Full Name must contain only letters
+AE007,Nhi,!@#$%^&*(,Nguyen,99907,,,,,Enabled,Error_MiddleName,Employee Full Name must contain only letters
+AE008,Nhi,Ngoc,,99908,,,,,Enabled,Error_LastName,Required
+AE009,Nhi,Ngoc,1234567890,99909,,,,,Enabled,Error_LastName,Employee Full Name must contain only letters
+AE010,Nhi,Ngoc,!@#$%^&*(,99910,,,,,Enabled,Error_LastName,Employee Full Name must contain only letters
+AE011,Nhi,Ngoc,Nguyen,[BLANK],,,,,Enabled,Error_EmpId,Required
+AE012,Nhi,Ngoc,Nguyen,nhinhi,,,,,Enabled,Error_EmpId,Employee id must contain only numeric
+AE013,Nhi,Ngoc,Nguyen,!@#$%^&*(,,,,,Enabled,Error_EmpId,Employee id must contain only numeric
+AE014,Quang,Nhat,Tran,0001,,,,,Enabled,Error_EmpId,Employee Id already exists
+AE015,,,,,large_picture.jpg,,,,,Avatar_Error,Attachment Size Exceeded
+AE016,,,,,diffencefile.cpp,,,,,Avatar_Error,File type not allowed
+AE017,,,,,valid_avatar.png,,,,,Avatar_Error,
+AE018,,,,,boundary_avatar.jpg,,,,,Avatar_Error,
+AE019,Nhi,Ngoc,Nguyen,99919,,,Nhi12345678900@,Nhi12345678900@,Enabled,Error_Username,Required
+AE020,Nhi,Ngoc,Nguyen,99920,,orange,Nhi12345678900@,Nhi12345678900@,Enabled,Error_Username,Username already exists
+AE021,,,,,,,,,Enabled,Status_Switch,
+AE022,Nhi,Ngoc,Nguyen,99922,,nhinhi_ae022,,SomePass@1,Enabled,Error_Password,Required
+AE023,,,,,,,12345678,,,Password_Strength,Very Weak
+AE024,,,,,,,Nhinguyen,,,Password_Strength,Weak
+AE025,,,,,,,Nhinguyen1,,,Password_Strength,Better
+AE026,,,,,,,Nhinguyen1@,,,Password_Strength,Strong
+AE027,,,,,,,Password123@,,,Password_Strength,Weak
+AE028,Nhi,Ngoc,Nguyen,99928,,nhinhi_ae028,Nhi12345678900@,,Enabled,Error_ConfirmPassword,Passwords do not match
+AE029,Nhi,Ngoc,Nguyen,99929,,nhinhi_ae029,Nhi12345678900@,22245,Enabled,Error_ConfirmPassword,Passwords do not match
+AE030,Nhi,Ngoc,Nguyen,99930,,nhinhi_ae030,Nhi12345678900@,Nhi12345678900@,Enabled,Cancel,
+AE031,Nhi,Ngoc,Nguyen,99931,valid_avatar.png,nhinhi_ae031,Nhi12345678900@,Nhi12345678900@,Enabled,E2E_LoginSuccess,Successfully Saved
+AE032,Nhi,Ngoc,Nguyen,99932,valid_avatar.png,nhinhi_ae032,Nhi12345678900@,Nhi12345678900@,Disabled,E2E_LoginDisabled,Account 
+AE033,Aaaaaaaaaabbbbbbbbbbcccccccccc1,Ngoc,Nguyen,99933,,nhinhi,Nhi12345678900@,Nhi12345678900@,Enabled,Error_FirstName,Should not exceed 30 characters
+AE034,Nhi,Ngoc,Nguyen,99934,,nhinhi_ae034,Pass12@,Pass12@,Enabled,Error_Password,Should have at least 8 characters
+AE035,Nhi,Ngoc,Nguyen,99935,,,,,,Success,Successfully Saved
+AE036,Nhi,Ngoc,Nguyen,99936,valid_avatar.png,,,,,Avatar_Reset,
+AE037,Mary-Jane,,O'Brien,99937,,,,,,Success,Successfully Saved
