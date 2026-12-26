@@ -1,6 +1,6 @@
 # OrangeHRM Automation Testing — Playwright Framework
 
-Khóa luận tốt nghiệp: Nguyễn Thị Ngọc Nhi
+Nguyễn Thị Ngọc Nhi
 Framework: Playwright + TypeScript | Mô hình: Page Object Model | Test Data: Data-Driven (CSV) | CI/CD: GitHub Actions
 
 ---
